@@ -2,10 +2,16 @@
 
 /* =========================================================
    VARIABLES
+   Font & warna sama persis dengan versi sebelumnya.
+   Yang baru: token gradasi tombol, kilatan cahaya, dan ilustrasi cangkir kopi
+   (supaya gaya banner sama dengan halaman customer).
    ========================================================= */
 :root {
+   color-scheme: light;
+
    --main-color: #6f4e37;   /* cokelat kopi */
    --main-dark: #4e3524;    /* espresso */
+   --main-deep: #33231a;    /* espresso pekat (untuk banner welcome) */
    --main-soft: #f3e9df;    /* latte */
    --main-tint: #ead9c8;    /* latte sedikit lebih pekat (untuk gradasi ikon) */
    --red: #c0453a;
@@ -18,17 +24,52 @@
    --light-bg: #f7f1ea;     /* krem */
    --light-color: #8a7261;  /* mocha */
    --line: #eadfd3;
-   --border: .1rem solid rgba(234, 223, 211, .7);   /* garis tipis pembatas kartu */
-   --box-shadow: 0 .7rem 2.5rem rgba(59, 42, 32, .08);
-   --box-shadow-hover: 0 1.4rem 3.2rem rgba(59, 42, 32, .22);
-   --radius: 1.2rem;
-   --radius-sm: .8rem;
+   --border: .1rem solid rgba(234, 223, 211, .8);   /* garis tipis pembatas kartu */
+
+   /* bayangan berlapis supaya terasa lebih "mengambang" dan halus */
+   --shadow-sm: 0 .1rem .2rem rgba(59, 42, 32, .05), 0 .2rem .8rem rgba(59, 42, 32, .04);
+   --box-shadow: 0 .1rem .2rem rgba(59, 42, 32, .04), 0 1rem 2.6rem -.8rem rgba(59, 42, 32, .12);
+   --box-shadow-hover: 0 .2rem .4rem rgba(59, 42, 32, .06), 0 2rem 4rem -1rem rgba(59, 42, 32, .30);
+   --ring: 0 0 0 .35rem rgba(111, 78, 55, .14);
+   --inner-light: inset 0 .1rem 0 rgba(255, 255, 255, .9);   /* kilau tipis di tepi atas kartu kaca */
+
+   /* kartu "kaca": putih agak transparan supaya pola latar sedikit terlihat */
+   --glass: rgba(255, 255, 255, .82);
+
+   /* gradasi tombol: sedikit lebih terang di kiri-atas, lebih gelap di kanan-bawah */
+   --btn-bg: linear-gradient(135deg, #7a5740 0%, var(--main-color) 30%, var(--main-dark) 100%);
+   --btn-bg-red: linear-gradient(135deg, #cf5a4e 0%, var(--red) 30%, var(--red-dark) 100%);
+   --btn-bg-orange: linear-gradient(135deg, #c8823a 0%, var(--orange) 30%, var(--orange-dark) 100%);
+   /* kilatan cahaya yang melintas saat tombol di-hover */
+   --shine: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .34) 50%, transparent 65%);
+
+   /* siluet cangkir kopi samar untuk banner welcome (sama dengan banner judul di halaman customer) */
+   --cup-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 72 72'%3E%3Cg transform='rotate(-14 32 32)' fill='%23e0b183' fill-opacity='.11'%3E%3Cpath d='M6 18h38v17a17 17 0 0 1-17 17h-4A17 17 0 0 1 6 35z'/%3E%3Cpath d='M44 23h3a8 8 0 0 1 0 16h-4v-5h4a3 3 0 0 0 0-6h-3z'/%3E%3Crect x='2' y='54' width='46' height='5' rx='2.5'/%3E%3C/g%3E%3C/svg%3E");
+   --cup-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 72 72'%3E%3Cg transform='rotate(14 32 32)' fill='%23e0b183' fill-opacity='.09'%3E%3Cpath d='M6 18h38v17a17 17 0 0 1-17 17h-4A17 17 0 0 1 6 35z'/%3E%3Cpath d='M44 23h3a8 8 0 0 1 0 16h-4v-5h4a3 3 0 0 0 0-6h-3z'/%3E%3Crect x='2' y='54' width='46' height='5' rx='2.5'/%3E%3C/g%3E%3C/svg%3E");
+
+   /* latar banner welcome: dua cangkir samar + pola titik halus di atas gradasi espresso */
+   --welcome-bg:
+      var(--cup-a) no-repeat left 5% bottom -4.4rem / 15rem auto,
+      var(--cup-b) no-repeat right 5% top -3.6rem / 13rem auto,
+      radial-gradient(circle, rgba(255, 255, 255, .08) .12rem, transparent .13rem) 0 0 / 2rem 2rem,
+      linear-gradient(135deg, var(--main-color) 0%, var(--main-dark) 55%, var(--main-deep) 100%);
+
+   --radius: 1.8rem;
+   --radius-sm: 1.2rem;
+
+   --welcome-gap: 2.4rem;   /* jarak banner welcome ke deretan kartu statistik */
+
+   /* tekstur butiran halus (seperti kertas) untuk latar halaman */
+   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .435 0 0 0 0 .306 0 0 0 0 .216 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
    --container: 1200px;
-   --header-h: 7rem;
+   --header-h: 6.6rem;
+   --header-top: 1.2rem;   /* jarak header "melayang" dari tepi atas layar */
    --field-h: 4.4rem;      /* tinggi kolom search di toolbar */
    --field-lg: 5rem;       /* tinggi kolom form (input, select, file) */
-   --ease: .25s cubic-bezier(.4, 0, .2, 1);
+   --ease: .28s cubic-bezier(.22, .8, .24, 1);
+   --ease-out: cubic-bezier(.22, .8, .24, 1);
+   --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
 
    /* panah dropdown seragam di semua browser */
    --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238a7261' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -45,6 +86,7 @@
    text-decoration: none;
    outline: none;
    border: none;
+   -webkit-tap-highlight-color: transparent;
 }
 
 /* elemen form & bagian dalamnya tidak otomatis mengikuti font,
@@ -58,10 +100,23 @@ optgroup {
    font-family: 'Montserrat', sans-serif;
 }
 
+/* Pastikan semua teks tetap Montserrat, termasuk halaman Products & Orders yang
+   tampil dengan font lain kalau ada CSS lain yang menimpa.
+   PENTING: elemen ikon (Font Awesome: class fa / fas / fa-xxx, dll.) sengaja DIKECUALIKAN
+   lewat :not(...), karena ikon-ikon itu memakai font ikonnya sendiri. Kalau ikut dipaksa,
+   ikonnya berubah jadi kotak kosong (seperti ikon profil yang sempat hilang). */
+body :where(h1, h2, h3, h4, h5, h6, p, a, span, div, section, header, nav, main, footer, form, label,
+   li, ul, ol, small, strong, b, em, table, thead, tbody, tr, th, td,
+   input, select, textarea, button, option, optgroup):not(
+   .fa, .fas, .far, .fab, .fal, .fad, .fass, [class*="fa-"], [class*="icon"],
+   [class^="bx"], [class*=" bx"], [class*="ri-"], [class*="bi-"]) {
+   font-family: 'Montserrat', sans-serif !important;
+}
+
 ::placeholder {
    font-family: 'Montserrat', sans-serif;
    color: var(--light-color);
-   opacity: 1;
+   opacity: .75;
 }
 
 ::file-selector-button {
@@ -71,22 +126,113 @@ optgroup {
 html {
    font-size: 62.5%;
    overflow-x: hidden;
-   overflow-y: scroll;      /* scrollbar selalu ada, jadi posisi konten tidak bergeser antar halaman */
+   /* Scrollbar hanya muncul kalau halamannya memang panjang.
+      Dulu dipaksa selalu ada (scroll), sehingga di halaman pendek seperti Home
+      muncul "garis putih" di tepi kanan = scrollbar kosong. */
+   overflow-y: auto;
+   /* Supaya konten tidak bergeser ke samping saat pindah antara halaman pendek
+      (tanpa scrollbar) dan halaman panjang (dengan scrollbar): lebar scrollbar
+      (100vw - 100%) ditambahkan sebagai margin kiri, jadi posisi tengah selalu sama. */
+   margin-left: calc(100vw - 100%);
    scroll-behavior: smooth;
+   scroll-padding-top: calc(var(--header-h) + var(--header-top) * 2 + 1.6rem);
+   -webkit-text-size-adjust: 100%;
+   text-size-adjust: 100%;
+   /* warna dasar halaman: krem di atas, makin latte ke bawah (hiasan latar ada di bagian LATAR HALAMAN) */
+   background-color: var(--light-bg);
+   background-image: linear-gradient(180deg, #fcf9f5 0%, #f7f0e8 50%, #efe3d5 100%);
+   background-attachment: fixed;
 }
 
 body {
-   /* cahaya latte lembut di bagian atas halaman */
-   background-color: var(--light-bg);
-   background-image: radial-gradient(900px 380px at 50% 0, rgba(243, 233, 223, .95), rgba(243, 233, 223, 0) 70%);
-   background-repeat: no-repeat;
+   position: relative;
+   /* flow-root: margin atas header tidak lagi "menjalar" keluar dan mendorong seluruh body,
+      jadi halaman pendek tidak kelebihan tinggi ±12px (penyebab scrollbar yang tidak perlu) */
+   display: flow-root;
+   /* transparan: kalau ada CSS lain (mis. admin_panel.css di halaman Dashboard) yang memberi
+      warna polos pada body, warna itu akan menutupi semua lapisan latar di bawah */
+   background: transparent !important;
    color: var(--black);
    min-height: 100vh;
+   min-height: 100dvh;
    font-size: 1.4rem;
    line-height: 1.5;
    -webkit-font-smoothing: antialiased;
    -moz-osx-font-smoothing: grayscale;
    text-rendering: optimizeLegibility;
+   font-kerning: normal;
+}
+
+img {
+   max-width: 100%;
+}
+
+/* judul dibuat seimbang (tidak ada satu kata yatim di baris terakhir),
+   paragraf dirapikan supaya baris terakhirnya tidak terlalu pendek */
+h1,
+h2,
+h3,
+h4 {
+   text-wrap: balance;
+}
+
+p {
+   text-wrap: pretty;
+}
+
+/* ---------- LATAR HALAMAN ----------
+   Dibuat berlapis supaya tidak polos, tapi tetap tenang dan tidak mengganggu isi:
+   1) html::before & html::after : riak lingkaran tipis (seperti riak di permukaan kopi)
+                                   di pojok kanan atas dan kiri bawah
+   2) body::before : cahaya latte / karamel / espresso yang lembut + tekstur butiran halus
+   3) body::after  : garis kisi (grid) tipis yang memudar ke tepi layar
+   Semuanya fixed (tidak ikut scroll), berada di belakang konten, dan tidak bisa diklik. */
+html::before,
+html::after,
+body::before,
+body::after {
+   content: "";
+   position: fixed;
+   inset: 0;
+   z-index: -1;
+   pointer-events: none;
+}
+
+/* riak kanan atas */
+html::before {
+   background-image: repeating-radial-gradient(circle at 100% 0, transparent 0 5rem, rgba(111, 78, 55, .17) 5rem calc(5rem + 1px));
+   -webkit-mask-image: radial-gradient(circle at 100% 0, #000 0, transparent 46rem);
+   mask-image: radial-gradient(circle at 100% 0, #000 0, transparent 46rem);
+}
+
+/* riak kiri bawah */
+html::after {
+   background-image: repeating-radial-gradient(circle at 0 100%, transparent 0 5rem, rgba(111, 78, 55, .17) 5rem calc(5rem + 1px));
+   -webkit-mask-image: radial-gradient(circle at 0 100%, #000 0, transparent 46rem);
+   mask-image: radial-gradient(circle at 0 100%, #000 0, transparent 46rem);
+}
+
+/* cahaya warna + butiran */
+body::before {
+   background-image:
+      var(--grain),
+      radial-gradient(52rem 40rem at 6% -2%, rgba(234, 217, 200, .95), rgba(234, 217, 200, 0) 70%),
+      radial-gradient(58rem 44rem at 102% 8%, rgba(185, 114, 43, .22), rgba(185, 114, 43, 0) 70%),
+      radial-gradient(66rem 50rem at 94% 102%, rgba(111, 78, 55, .20), rgba(111, 78, 55, 0) 70%),
+      radial-gradient(52rem 40rem at -2% 98%, rgba(234, 217, 200, .9), rgba(234, 217, 200, 0) 70%),
+      radial-gradient(44rem 30rem at 50% 36%, rgba(255, 255, 255, .75), rgba(255, 255, 255, 0) 70%);
+   background-size: 16rem 16rem, auto, auto, auto, auto, auto;
+   background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+}
+
+/* kisi tipis */
+body::after {
+   background-image:
+      linear-gradient(rgba(111, 78, 55, .085) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(111, 78, 55, .085) 1px, transparent 1px);
+   background-size: 4.4rem 4.4rem;
+   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 24%, #000 0%, transparent 78%);
+   mask-image: radial-gradient(ellipse 80% 70% at 50% 24%, #000 0%, transparent 78%);
 }
 
 section {
@@ -99,23 +245,77 @@ section + section {
    padding-top: .5rem;
 }
 
+/* isi halaman (selain Dashboard yang sudah punya animasi sendiri) muncul halus dari bawah,
+   bagian kedua menyusul sedikit lebih lambat */
+body > section:not(.dashboard) {
+   animation: riseIn .55s ease backwards;
+}
+
+body > section:not(.dashboard) + section {
+   animation-delay: .08s;
+}
+
 *::selection {
    color: var(--white);
    background-color: var(--main-color);
 }
 
-::-webkit-scrollbar {
-   width: 1rem;
-   height: .6rem;
+input[type="checkbox"],
+input[type="radio"] {
+   accent-color: var(--main-color);
 }
 
-::-webkit-scrollbar-track {
-   background-color: transparent;
+input,
+textarea {
+   caret-color: var(--main-color);
+}
+
+/* isian otomatis browser (autofill) biasanya berwarna kuning / biru muda dan merusak tema;
+   dibuat mengikuti warna kolom form */
+input:-webkit-autofill,
+input:-webkit-autofill:hover {
+   -webkit-text-fill-color: var(--black);
+   box-shadow: 0 0 0 10rem var(--light-bg) inset !important;
+}
+
+input:-webkit-autofill:focus {
+   -webkit-text-fill-color: var(--black);
+   box-shadow: 0 0 0 10rem var(--white) inset, var(--ring) !important;
+}
+
+/* ---------- SCROLLBAR ----------
+   Track dibuat transparan dengan !important, supaya tidak bisa ditimpa CSS lain
+   (inilah yang membuat scrollbar kosong tampil sebagai garis putih di halaman Home). */
+::-webkit-scrollbar {
+   width: 1.2rem;
+   height: 1rem;
+   background: transparent !important;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-track-piece,
+::-webkit-scrollbar-corner {
+   background: transparent !important;
+   box-shadow: none !important;
+   border: 0 !important;
 }
 
 ::-webkit-scrollbar-thumb {
-   background-color: var(--main-color);
-   border-radius: 1rem;
+   background-color: rgba(111, 78, 55, .75) !important;
+   border: .3rem solid transparent !important;
+   border-radius: 1rem !important;
+   background-clip: padding-box !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+   background-color: var(--main-color) !important;
+}
+
+/* Firefox memakai properti scrollbar sendiri */
+@supports (-moz-appearance: none) {
+   html {
+      scrollbar-color: var(--main-color) transparent;
+   }
 }
 
 a:focus-visible,
@@ -129,6 +329,8 @@ textarea:focus-visible {
 
 /* =========================================================
    BUTTONS
+   Gradasi + kilatan cahaya yang melintas saat di-hover,
+   dan efek "ditekan" saat diklik (sama dengan halaman customer).
    ========================================================= */
 button {
    outline: none;
@@ -140,62 +342,122 @@ button {
 body .btn,
 body .delete-btn,
 body .option-btn {
+   position: relative;
+   isolation: isolate;
+   overflow: hidden;
    display: block;
    margin-top: 1rem;
    border: 0;
    border-radius: var(--radius-sm);
    cursor: pointer;
    width: 100%;
-   font-size: 1.6rem;
+   font-size: 1.5rem;
    font-weight: 500;
+   letter-spacing: .01em;
    color: var(--white);
    padding: 1.2rem 3rem;
    text-transform: capitalize;
    text-align: center;
-   transition: background-color var(--ease), transform var(--ease), box-shadow var(--ease);
+   background-size: 170% 100%;
+   background-position: 0 0;
+   transition: background-position .5s var(--ease-out), transform var(--ease), box-shadow var(--ease), opacity var(--ease);
 }
 
+/* highlight tipis di tepi atas + bayangan berwarna = tombol terasa "timbul" */
 .btn {
    background-color: var(--main-color);
-   box-shadow: 0 .4rem 1rem rgba(111, 78, 55, .25);
+   background-image: var(--btn-bg);
+   box-shadow: inset 0 .1rem 0 rgba(255, 255, 255, .16), 0 .5rem 1.2rem -.2rem rgba(111, 78, 55, .38);
 }
 
 .delete-btn {
    background-color: var(--red);
-   box-shadow: 0 .4rem 1rem rgba(192, 69, 58, .25);
+   background-image: var(--btn-bg-red);
+   box-shadow: inset 0 .1rem 0 rgba(255, 255, 255, .16), 0 .5rem 1.2rem -.2rem rgba(192, 69, 58, .38);
 }
 
 .option-btn {
    background-color: var(--orange);
-   box-shadow: 0 .4rem 1rem rgba(185, 114, 43, .25);
+   background-image: var(--btn-bg-orange);
+   box-shadow: inset 0 .1rem 0 rgba(255, 255, 255, .16), 0 .5rem 1.2rem -.2rem rgba(185, 114, 43, .38);
 }
 
-/* hover memakai warna yang lebih gelap dari warna tombolnya sendiri */
+/* kilatan cahaya: berada di atas latar tombol tapi di bawah teksnya.
+   Saat tidak di-hover langsung kembali ke posisi awal (di luar tombol), jadi tidak terlihat "mundur". */
+.btn::after,
+.delete-btn::after,
+.option-btn::after,
+.add_new::after {
+   content: "";
+   position: absolute;
+   inset: 0;
+   z-index: -1;
+   background: var(--shine);
+   translate: -130% 0;
+   pointer-events: none;
+}
+
+.btn:hover::after,
+.delete-btn:hover::after,
+.option-btn:hover::after,
+.add_new:hover::after {
+   translate: 130% 0;
+   transition: translate .8s var(--ease-out);
+}
+
+/* hover memakai warna yang lebih gelap dari warna tombolnya sendiri (gradasi bergeser ke sisi gelap) */
 .btn:hover {
    background-color: var(--main-dark);
-   box-shadow: 0 .6rem 1.4rem rgba(78, 53, 36, .32);
+   background-position: 100% 0;
+   box-shadow: inset 0 .1rem 0 rgba(255, 255, 255, .12), 0 .9rem 1.8rem -.4rem rgba(78, 53, 36, .45);
 }
 
 .delete-btn:hover {
    background-color: var(--red-dark);
-   box-shadow: 0 .6rem 1.4rem rgba(162, 51, 41, .32);
+   background-position: 100% 0;
+   box-shadow: inset 0 .1rem 0 rgba(255, 255, 255, .12), 0 .9rem 1.8rem -.4rem rgba(162, 51, 41, .45);
 }
 
 .option-btn:hover {
    background-color: var(--orange-dark);
-   box-shadow: 0 .6rem 1.4rem rgba(153, 89, 27, .32);
+   background-position: 100% 0;
+   box-shadow: inset 0 .1rem 0 rgba(255, 255, 255, .12), 0 .9rem 1.8rem -.4rem rgba(153, 89, 27, .45);
 }
 
 .btn:hover,
 .delete-btn:hover,
 .option-btn:hover {
-   transform: translateY(-1px);
+   transform: translateY(-2px);
 }
 
 .btn:active,
 .delete-btn:active,
 .option-btn:active {
-   transform: translateY(0);
+   transform: translateY(0) scale(.985);
+   transition-duration: .08s;
+}
+
+/* tombol yang dinonaktifkan */
+.btn:disabled,
+.delete-btn:disabled,
+.option-btn:disabled,
+.btn[disabled],
+.delete-btn[disabled],
+.option-btn[disabled] {
+   opacity: .55;
+   cursor: not-allowed;
+   transform: none;
+   box-shadow: none;
+   background-position: 0 0;
+}
+
+.btn:disabled::after,
+.delete-btn:disabled::after,
+.option-btn:disabled::after,
+.btn[disabled]::after,
+.delete-btn[disabled]::after,
+.option-btn[disabled]::after {
+   content: none;
 }
 
 .flex-btn {
@@ -208,21 +470,35 @@ body .option-btn {
 }
 
 body .add_new {
-   display: inline-block;
-   padding: 1rem 2rem;
+   position: relative;
+   isolation: isolate;
+   overflow: hidden;
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   gap: .6rem;
+   padding: 1rem 2.2rem;
    font-size: 1.4rem;
    font-weight: 500;
    color: #ffffff;
    background-color: var(--main-color);
+   background-image: var(--btn-bg);
+   background-size: 170% 100%;
+   background-position: 0 0;
    border-radius: var(--radius-sm);
-   box-shadow: 0 .4rem 1rem rgba(111, 78, 55, .25);
-   transition: background-color var(--ease), transform var(--ease), box-shadow var(--ease);
+   box-shadow: inset 0 .1rem 0 rgba(255, 255, 255, .16), 0 .5rem 1.2rem -.2rem rgba(111, 78, 55, .38);
+   transition: background-position .5s var(--ease-out), transform var(--ease), box-shadow var(--ease);
 }
 
 .add_new:hover {
    background-color: var(--main-dark);
-   transform: translateY(-1px);
-   box-shadow: 0 .6rem 1.4rem rgba(78, 53, 36, .32);
+   background-position: 100% 0;
+   transform: translateY(-2px);
+   box-shadow: inset 0 .1rem 0 rgba(255, 255, 255, .12), 0 .9rem 1.8rem -.4rem rgba(78, 53, 36, .45);
+}
+
+.add_new:active {
+   transform: translateY(0) scale(.985);
 }
 
 /* =========================================================
@@ -242,7 +518,20 @@ body .table_header :is(p, h1, h2, h3, h4) {
    margin: 0;
    font-size: 2rem;
    font-weight: 500;
+   letter-spacing: -.005em;
    color: var(--black);
+}
+
+/* penanda kecil di depan judul ("Product Details", "Order Details", dst.) */
+body .table_header :is(p, h1, h2, h3, h4)::before {
+   content: "";
+   display: inline-block;
+   width: .4rem;
+   height: 2rem;
+   margin-right: 1.2rem;
+   border-radius: .4rem;
+   background: linear-gradient(180deg, var(--orange), var(--main-color));
+   vertical-align: -.35rem;
 }
 
 body .table_header > div {
@@ -254,48 +543,76 @@ body .table_header > div {
 body .input_search,
 body .table_header input {
    height: var(--field-h);
-   padding: 0 1.4rem;
+   padding: 0 1.6rem;
    font-size: 1.4rem;
    color: var(--black);
-   background-color: var(--white);
+   background-color: var(--glass);
    border: .1rem solid var(--line);
-   border-radius: var(--radius-sm);
-   transition: border-color var(--ease), box-shadow var(--ease);
+   border-radius: 99rem;      /* kolom search berbentuk pil */
+   box-shadow: var(--shadow-sm);
+   transition: border-color var(--ease), box-shadow var(--ease), background-color var(--ease);
+}
+
+/* ikon kaca pembesar di dalam kolom search (hanya hiasan, tidak mengubah fungsi) */
+body .input_search,
+body .table_header input:not([type="submit"]):not([type="button"]) {
+   padding-left: 4.2rem;
+   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a7261' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
+   background-repeat: no-repeat;
+   background-position: 1.5rem center;
+   background-size: 1.6rem;
+}
+
+body .input_search:hover,
+body .table_header input:hover {
+   border-color: var(--main-tint);
 }
 
 body .input_search:focus,
 body .table_header input:focus {
+   background-color: var(--white);
    border-color: var(--main-color);
-   box-shadow: 0 0 0 .3rem var(--main-soft);
+   box-shadow: var(--ring);
 }
 
 body .table_header button {
    height: var(--field-h);
-   padding: 0 2.2rem;
+   padding: 0 2.4rem;
    font-size: 1.4rem;
    font-weight: 500;
    color: var(--white);
    background-color: var(--main-color);
-   border-radius: var(--radius-sm);
-   box-shadow: 0 .4rem 1rem rgba(111, 78, 55, .25);
-   transition: background-color var(--ease), transform var(--ease), box-shadow var(--ease);
+   background-image: var(--btn-bg);
+   background-size: 170% 100%;
+   background-position: 0 0;
+   border-radius: 99rem;
+   box-shadow: inset 0 .1rem 0 rgba(255, 255, 255, .16), 0 .5rem 1.2rem -.2rem rgba(111, 78, 55, .38);
+   transition: background-position .5s var(--ease-out), transform var(--ease), box-shadow var(--ease);
 }
 
 body .table_header button:hover {
    background-color: var(--main-dark);
-   transform: translateY(-1px);
-   box-shadow: 0 .6rem 1.4rem rgba(78, 53, 36, .32);
+   background-position: 100% 0;
+   transform: translateY(-2px);
+   box-shadow: inset 0 .1rem 0 rgba(255, 255, 255, .12), 0 .9rem 1.8rem -.4rem rgba(78, 53, 36, .45);
+}
+
+body .table_header button:active {
+   transform: translateY(0) scale(.985);
 }
 
 /* =========================================================
    TABLE
    ========================================================= */
+/* padding bawah supaya bayangan tabel tidak terpotong oleh overflow */
 body .table_section {
    overflow-x: auto;
+   overscroll-behavior-x: contain;
+   padding: .2rem .2rem 2.4rem;
    border-radius: var(--radius);
 }
 
-/* lebar minimum supaya kolom (mis. tanggal) tidak terpotong jadi 2 baris;
+/* lebar minimum supaya kolom tidak terlalu sempit;
    di layar kecil tabel bisa digeser ke samping */
 body .table_section :is(.table, table) {
    min-width: 76rem;
@@ -306,17 +623,21 @@ body :is(.table, table) {
    border-collapse: separate;
    border-spacing: 0;
    background-color: var(--white);
+   border: var(--border);
    border-radius: var(--radius);
    box-shadow: var(--box-shadow);
 }
 
+/* kepala tabel: warna dasar solid + kilau tipis vertikal.
+   Kilaunya sama di setiap kolom, jadi antar kolom tetap menyatu rapi. */
 body :is(.table, table) thead th {
-   padding: 1.4rem 1.2rem;
+   padding: 1.5rem 1.2rem;
    background-color: var(--main-color);
+   background-image: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0));
    color: #ffffff;
    font-size: 1.3rem;
    font-weight: 500;
-   letter-spacing: .02em;
+   letter-spacing: .03em;
    text-align: center;
    text-transform: capitalize;
    white-space: nowrap;
@@ -324,22 +645,32 @@ body :is(.table, table) thead th {
 }
 
 body :is(.table, table) thead tr:first-child th:first-child {
-   border-top-left-radius: var(--radius);
+   border-top-left-radius: calc(var(--radius) - .1rem);
 }
 
 body :is(.table, table) thead tr:first-child th:last-child {
-   border-top-right-radius: var(--radius);
+   border-top-right-radius: calc(var(--radius) - .1rem);
 }
 
 body :is(.table, table) td {
-   padding: 1.4rem 1.2rem;
+   padding: 1.5rem 1.2rem;
    font-size: 1.3rem;
    line-height: 1.5;
    color: var(--black);
    text-align: center;
    vertical-align: middle;
+   font-variant-numeric: tabular-nums;
    border: none;
-   border-bottom: 1px solid var(--line);
+   border-bottom: .1rem solid var(--line);
+}
+
+/* kolom ke-2 (mis. tanggal 2022-09-18) tidak dipotong jadi 2 baris.
+   Bisa juga dipakai manual lewat class="nowrap" pada <td>. */
+body :is(.table, table) td:nth-child(2),
+body :is(.table, table) td[data-label*="date" i],
+body :is(.table, table) td[data-label*="tanggal" i],
+body :is(.table, table) td.nowrap {
+   white-space: nowrap;
 }
 
 body :is(.table, table) tbody tr {
@@ -347,11 +678,19 @@ body :is(.table, table) tbody tr {
 }
 
 body :is(.table, table) tbody tr:nth-child(even) {
-   background-color: #fbf7f2;
+   background-color: #fcf9f5;
 }
 
 body :is(.table, table) tbody tr:hover {
    background-color: var(--main-soft);
+}
+
+body :is(.table, table) tbody tr td:first-child {
+   transition: box-shadow var(--ease);
+}
+
+body :is(.table, table) tbody tr:hover td:first-child {
+   box-shadow: inset .3rem 0 0 var(--main-color);
 }
 
 body :is(.table, table) tbody tr:last-child td {
@@ -360,11 +699,11 @@ body :is(.table, table) tbody tr:last-child td {
 
 /* sudut bawah tabel ikut melengkung */
 body :is(.table, table) tbody tr:last-child td:first-child {
-   border-bottom-left-radius: var(--radius);
+   border-bottom-left-radius: calc(var(--radius) - .1rem);
 }
 
 body :is(.table, table) tbody tr:last-child td:last-child {
-   border-bottom-right-radius: var(--radius);
+   border-bottom-right-radius: calc(var(--radius) - .1rem);
 }
 
 /* foto produk di dalam tabel */
@@ -375,7 +714,7 @@ body :is(.table, table) td img {
    height: 6rem;
    object-fit: cover;
    border-radius: var(--radius-sm);
-   box-shadow: 0 0 0 .1rem var(--line);
+   box-shadow: 0 0 0 .1rem var(--line), var(--shadow-sm);
 }
 
 /* ikon aksi (edit / hapus) */
@@ -397,13 +736,18 @@ body :is(.table, table) td a i {
    color: var(--main-color);
    background-color: var(--main-soft);
    border-radius: var(--radius-sm);
-   transition: color var(--ease), background-color var(--ease), transform var(--ease);
+   transition: color var(--ease), background-color var(--ease), transform .35s var(--ease-spring), box-shadow var(--ease);
 }
 
 body :is(.table, table) td a:hover i {
    color: var(--white);
    background-color: var(--main-color);
-   transform: translateY(-1px);
+   transform: translateY(-2px);
+   box-shadow: 0 .6rem 1.2rem -.3rem rgba(111, 78, 55, .45);
+}
+
+body :is(.table, table) td a:active i {
+   transform: scale(.94);
 }
 
 body :is(.table, table) td a:is([href*="delete" i], [href*="remove" i]) i {
@@ -414,6 +758,7 @@ body :is(.table, table) td a:is([href*="delete" i], [href*="remove" i]) i {
 body :is(.table, table) td a:is([href*="delete" i], [href*="remove" i]):hover i {
    color: var(--white);
    background-color: var(--red);
+   box-shadow: 0 .6rem 1.2rem -.3rem rgba(192, 69, 58, .45);
 }
 
 /* tombol & dropdown di dalam tabel */
@@ -439,9 +784,22 @@ body :is(.table, table) td select {
    background-size: 1.2rem;
    border: .1rem solid var(--line);
    border-radius: var(--radius-sm);
+   box-shadow: var(--shadow-sm);
    cursor: pointer;
    -webkit-appearance: none;
    appearance: none;
+   transition: border-color var(--ease), box-shadow var(--ease);
+}
+
+body .drop-down:hover,
+body :is(.table, table) td select:hover {
+   border-color: var(--main-tint);
+}
+
+body .drop-down:focus,
+body :is(.table, table) td select:focus {
+   border-color: var(--main-color);
+   box-shadow: var(--ring);
 }
 
 /* tabel responsif (mobile) */
@@ -464,12 +822,14 @@ body :is(.table, table) td select {
 
    body .table {
       background: none;
+      border: none;
       box-shadow: none;
    }
 
    .table tr {
       margin-bottom: 1.5rem;
       background-color: var(--white);
+      border: var(--border);
       border-radius: var(--radius);
       box-shadow: var(--box-shadow);
       overflow: hidden;
@@ -479,6 +839,20 @@ body :is(.table, table) td select {
       text-align: right;
       padding-left: 50%;
       position: relative;
+   }
+
+   body .table td:nth-child(2) {
+      white-space: normal;
+   }
+
+   /* di tampilan kartu, lengkungan sudut dan garis bawah cukup di kartunya */
+   body .table tbody tr:last-child td:first-child,
+   body .table tbody tr:last-child td:last-child {
+      border-radius: 0;
+   }
+
+   .table tr td:last-child {
+      border-bottom: none;
    }
 
    .table td::before {
@@ -499,20 +873,31 @@ body :is(.table, table) td select {
    ========================================================= */
 .message {
    position: sticky;
-   top: calc(var(--header-h) + 1rem);   /* menempel di bawah header, tidak tertutup */
+   top: calc(var(--header-h) + var(--header-top) + 1.2rem);   /* menempel di bawah header, tidak tertutup */
    width: calc(100% - 4rem);
    max-width: var(--container);
    margin: 1.5rem auto 0;
-   background-color: var(--white);
+   background-color: rgba(255, 255, 255, .95);
+   -webkit-backdrop-filter: blur(1rem);
+   backdrop-filter: blur(1rem);
+   border: var(--border);
    border-left: .4rem solid var(--main-color);
-   border-radius: 0 var(--radius) var(--radius) 0;
+   border-radius: .4rem var(--radius) var(--radius) .4rem;
    box-shadow: var(--box-shadow);
-   padding: 1.5rem 2rem;
+   padding: 1.4rem 1.6rem 1.4rem 2rem;
    display: flex;
    align-items: center;
    gap: 1rem;
    justify-content: space-between;
    z-index: 999;
+   animation: slideDown .5s var(--ease-spring) backwards;
+}
+
+@keyframes slideDown {
+   from {
+      opacity: 0;
+      transform: translateY(-1.4rem) scale(.98);
+   }
 }
 
 .message span {
@@ -521,27 +906,35 @@ body :is(.table, table) td select {
 }
 
 .message i {
-   font-size: 2rem;
+   flex-shrink: 0;
+   display: inline-grid;
+   place-items: center;
+   width: 3.4rem;
+   height: 3.4rem;
+   font-size: 1.8rem;
    color: var(--red);
+   border-radius: 50%;
    cursor: pointer;
-   transition: color var(--ease), transform var(--ease);
+   transition: color var(--ease), background-color var(--ease), transform var(--ease);
 }
 
 .message i:hover {
-   color: var(--black);
-   transform: scale(1.1);
+   color: var(--red-dark);
+   background-color: var(--red-soft);
+   transform: scale(1.08);
 }
 
 /* judul halaman: huruf kapital, tebal, dengan garis kecil cokelat di bawahnya
-   (sama dengan dashboard Admin) */
+   (sama dengan dashboard Admin dan judul bagian di halaman customer);
+   ukuran huruf menyesuaikan lebar layar */
 .heading {
    position: relative;
    text-align: center;
-   margin: .5rem 0 2.4rem;
-   padding: 0 0 1.6rem .12em;
+   margin: .5rem 0 3.2rem;
+   padding: 0 0 1.8rem .12em;
    text-transform: uppercase;
    color: var(--black);
-   font-size: 3rem;
+   font-size: clamp(2.4rem, 1.5rem + 1.4vw, 3.2rem);
    font-weight: 600;
    letter-spacing: .12em;
 }
@@ -551,24 +944,24 @@ body :is(.table, table) td select {
    position: absolute;
    left: 50%;
    bottom: 0;
-   width: 4.8rem;
-   height: .3rem;
-   border-radius: .3rem;
-   background-color: var(--main-color);
+   width: 5.6rem;
+   height: .4rem;
+   border-radius: .4rem;
+   background: linear-gradient(90deg, var(--main-tint), var(--main-color));
    transform: translateX(-50%);
 }
 
+/* keadaan kosong: garis putus-putus kemerahan, jelas terlihat sebagai "belum ada isi" */
 .empty {
-   border: var(--border);
+   border: .15rem dashed rgba(192, 69, 58, .35);
    border-radius: var(--radius);
-   background-color: var(--white);
-   padding: 2rem;
+   background-color: rgba(251, 233, 229, .55);
+   padding: 2.4rem;
    text-align: center;
    width: 100%;
    font-size: 1.8rem;
    text-transform: capitalize;
    color: var(--red);
-   box-shadow: var(--box-shadow);
 }
 
 /* =========================================================
@@ -590,6 +983,7 @@ body :is(.table, table) td select {
 .add-products form .box:hover,
 .update-product form .box:hover {
    border-color: var(--main-tint);
+   background-color: #fbf7f2;
 }
 
 .form-container form .box:focus,
@@ -597,7 +991,7 @@ body :is(.table, table) td select {
 .update-product form .box:focus {
    border-color: var(--main-color);
    background-color: var(--white);
-   box-shadow: 0 0 0 .3rem var(--main-soft);
+   box-shadow: var(--ring);
 }
 
 .form-container form .box:focus-visible,
@@ -626,7 +1020,9 @@ body :is(.table, table) td select {
 
 .add-products form input[type="file"].box,
 .update-product form input[type="file"].box {
-   padding: 0 1rem;
+   /* tinggi kotak 5rem = padding atas-bawah .8rem x2 + tombol 3.2rem + garis tepi,
+      jadi tombol "Choose File" otomatis berada tepat di tengah */
+   padding: .8rem 1rem;
    font-size: 1.4rem;
    color: var(--light-color);
    cursor: pointer;
@@ -635,7 +1031,8 @@ body :is(.table, table) td select {
 .add-products form input[type="file"].box::file-selector-button,
 .update-product form input[type="file"].box::file-selector-button {
    margin-right: 1.2rem;
-   padding: .7rem 1.4rem;
+   height: 3.2rem;
+   padding: 0 1.4rem;
    font-size: 1.3rem;
    font-weight: 500;
    color: var(--main-color);
@@ -664,11 +1061,13 @@ body :is(.table, table) td select {
 }
 
 .form-container form {
-   background-color: var(--white);
-   border-radius: var(--radius);
+   background-color: var(--glass);
+   -webkit-backdrop-filter: blur(1rem) saturate(140%);
+   backdrop-filter: blur(1rem) saturate(140%);
+   border-radius: calc(var(--radius) + .4rem);
    border: var(--border);
-   box-shadow: var(--box-shadow);
-   padding: 3.2rem;
+   box-shadow: var(--inner-light), var(--box-shadow);
+   padding: 3.6rem;
    text-align: center;
    width: 50rem;
    max-width: 100%;
@@ -677,6 +1076,7 @@ body :is(.table, table) td select {
 .form-container form h3 {
    font-size: 2.5rem;
    font-weight: 500;
+   letter-spacing: -.01em;
    color: var(--black);
    text-transform: capitalize;
    margin-bottom: 1rem;
@@ -701,17 +1101,63 @@ body :is(.table, table) td select {
 /* =========================================================
    HEADER
    ========================================================= */
+/* header "melayang": pil kaca yang menempel di atas saat halaman di-scroll,
+   lebarnya disamakan dengan isi halaman supaya sisi kiri-kanannya sejajar */
 .header {
    position: sticky;
-   top: 0;
-   left: 0;
-   right: 0;
-   background-color: rgba(255, 255, 255, .92);
-   -webkit-backdrop-filter: saturate(160%) blur(1rem);
-   backdrop-filter: saturate(160%) blur(1rem);
-   box-shadow: 0 .4rem 2rem rgba(59, 42, 32, .06);
+   top: var(--header-top);
+   width: calc(100% - 4rem);
+   max-width: calc(var(--container) - 4rem);
+   margin: var(--header-top) auto 0;
+   background-color: rgba(255, 255, 255, .72);
+   -webkit-backdrop-filter: saturate(180%) blur(1.4rem);
+   backdrop-filter: saturate(180%) blur(1.4rem);
+   border: .1rem solid rgba(255, 255, 255, .9);
+   border-radius: 99rem;
+   box-shadow: 0 0 0 .1rem rgba(234, 223, 211, .85), 0 1.4rem 3.2rem -1.2rem rgba(59, 42, 32, .28);
    z-index: 1000;
-   border-bottom: .1rem solid var(--line);
+}
+
+/* Saat halaman di-scroll, header perlahan jadi lebih pekat dan bayangannya lebih dalam,
+   dan garis tipis di dasarnya memanjang sesuai posisi scroll
+   (mengikuti posisi scroll, tanpa JavaScript). Browser yang belum mendukung
+   cukup menampilkan header seperti biasa. */
+@keyframes headerCondense {
+   to {
+      background-color: rgba(255, 255, 255, .9);
+      box-shadow: 0 0 0 .1rem rgba(234, 223, 211, .95), 0 1.6rem 3.4rem -1.2rem rgba(59, 42, 32, .4);
+   }
+}
+
+@keyframes scrollProgress {
+   to {
+      transform: scaleX(1);
+   }
+}
+
+@supports (animation-timeline: scroll()) {
+   .header {
+      animation: headerCondense linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 80px;
+   }
+
+   /* garis kemajuan scroll di dasar header */
+   .header::after {
+      content: "";
+      position: absolute;
+      left: 4.4rem;
+      right: 4.4rem;
+      bottom: .1rem;
+      height: .3rem;
+      border-radius: 99rem;
+      background: linear-gradient(90deg, #e0b183, var(--main-color));
+      transform: scaleX(0);
+      transform-origin: left center;
+      pointer-events: none;
+      animation: scrollProgress linear both;
+      animation-timeline: scroll(root block);
+   }
 }
 
 /* 3 kolom: logo | menu | ikon -> menu selalu tepat di tengah */
@@ -721,8 +1167,7 @@ body :is(.table, table) td select {
    align-items: center;
    position: relative;
    height: var(--header-h);
-   padding-top: 0;
-   padding-bottom: 0;
+   padding: 0 1.1rem 0 2.6rem;   /* ujung kanan lebih tipis karena ada lingkaran ikon profil */
 }
 
 .header .flex .logo {
@@ -730,56 +1175,54 @@ body :is(.table, table) td select {
    justify-self: start;
    font-size: 2.4rem;
    font-weight: 300;
+   letter-spacing: -.01em;
    color: var(--black);
 }
 
 .header .flex .logo span {
    color: var(--main-color);
-   font-weight: 500;
+   font-weight: 600;
 }
 
+/* menu berbentuk kapsul: yang aktif / disorot jadi pil putih */
 .header .flex .navbar {
    grid-column: 2;
    display: flex;
    align-items: center;
-   gap: .2rem;
+   gap: .4rem;
+   padding: .4rem;
+   background-color: rgba(243, 233, 223, .55);
+   border: .1rem solid rgba(234, 223, 211, .8);
+   border-radius: 99rem;
 }
 
 .header .flex .navbar a {
    position: relative;
    margin: 0;
-   padding: .8rem 1.5rem;
-   border-radius: var(--radius-sm);
-   font-size: 1.45rem;
+   padding: .8rem 1.8rem;
+   border-radius: 99rem;
+   font-size: 1.4rem;
+   font-weight: 500;
    letter-spacing: .01em;
    color: var(--light-color);
    text-transform: capitalize;
-   transition: color var(--ease), background-color var(--ease);
+   transition: color var(--ease), background-color var(--ease), box-shadow var(--ease), transform var(--ease);
 }
 
-/* garis kecil di bawah menu saat disorot / aktif */
-.header .flex .navbar a::after {
-   content: "";
-   position: absolute;
-   left: 50%;
-   bottom: .4rem;
-   width: 0;
-   height: .2rem;
-   border-radius: .2rem;
-   background-color: var(--main-color);
-   transform: translateX(-50%);
-   transition: width var(--ease);
-}
-
-.header .flex .navbar a:hover::after,
-.header .flex .navbar a.active::after {
-   width: 1.8rem;
-}
-
-.header .flex .navbar a:hover,
-.header .flex .navbar a.active {
+.header .flex .navbar a:hover {
    color: var(--main-color);
-   background-color: var(--main-soft);
+   background-color: rgba(255, 255, 255, .7);
+}
+
+.header .flex .navbar a:active {
+   transform: scale(.96);
+}
+
+.header .flex .navbar a.active,
+.header .flex .navbar a[aria-current="page"] {
+   color: var(--main-dark);
+   background-color: var(--white);
+   box-shadow: var(--shadow-sm);
 }
 
 .header .flex .icons {
@@ -787,25 +1230,40 @@ body :is(.table, table) td select {
    justify-self: end;
    display: flex;
    align-items: center;
+   gap: .6rem;
 }
 
 .header .flex .icons>* {
-   font-size: 2.3rem;
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   width: 4.4rem;
+   height: 4.4rem;
+   font-size: 1.9rem;
    cursor: pointer;
-   color: var(--light-color);
-   margin-left: 1.7rem;
-   transition: color var(--ease), transform var(--ease);
+   color: var(--main-color);
+   margin-left: 0;
+   background: linear-gradient(145deg, var(--main-soft), var(--main-tint));
+   border-radius: 50%;
+   box-shadow: inset 0 .1rem 0 rgba(255, 255, 255, .7), 0 .3rem .8rem -.2rem rgba(111, 78, 55, .28);
+   transition: color var(--ease), background var(--ease), transform var(--ease), box-shadow var(--ease);
 }
 
 .header .flex .icons>*:hover {
-   color: var(--main-color);
+   color: var(--white);
+   background: linear-gradient(135deg, var(--main-color), var(--main-dark));
    transform: translateY(-1px);
+   box-shadow: 0 .6rem 1.4rem -.3rem rgba(78, 53, 36, .5);
+}
+
+.header .flex .icons>*:active {
+   transform: translateY(0) scale(.94);
 }
 
 .header .flex .profile {
    position: absolute;
-   top: calc(100% + 1rem);
-   right: 2rem;
+   top: calc(100% + 1.4rem);
+   right: 0;
    background-color: var(--white);
    box-shadow: var(--box-shadow-hover);
    border: var(--border);
@@ -813,13 +1271,15 @@ body :is(.table, table) td select {
    padding: 2rem;
    padding-top: 1rem;
    width: 30rem;
+   max-width: calc(100vw - 4rem);
    display: none;
-   animation: fadeIn .2s linear;
+   transform-origin: top right;
+   animation: fadeIn .25s var(--ease-out);
 }
 
 @keyframes fadeIn {
    0% {
-      transform: translateY(1rem);
+      transform: translateY(.8rem) scale(.98);
       opacity: 0;
    }
 }
@@ -847,26 +1307,28 @@ body :is(.table, table) td select {
    Mendukung dua susunan HTML:  .box-container > .box   dan   .cardBox > .card
 
    Ukuran kartu diatur lewat variabel di bawah ini (versi ringkas untuk 5 kotak).
-   Di layar <= 1100px ukurannya kembali ke versi normal (lihat MEDIA QUERIES). */
+   Di layar <= 1100px ukurannya kembali ke versi normal (lihat MEDIA QUERIES).
+   --gap = jarak antar kolom, --row-gap = jarak antar baris (banner ke kartu, dst). */
 body :is(.dashboard .box-container, .cardBox) {
    --cols: 5;
-   --gap: 1.6rem;
+   --gap: 1.8rem;
+   --row-gap: 2.4rem;
 
    --card-pad: 1.8rem;        /* padding dalam kartu */
-   --card-min-h: 10rem;       /* tinggi minimum kartu */
+   --card-min-h: 10.4rem;     /* tinggi minimum kartu */
    --card-inner-gap: 1rem;    /* jarak teks dan ikon */
    --num-size: 2.8rem;        /* ukuran angka */
    --num-span: 1.8rem;        /* ukuran <span> dalam angka */
    --name-size: 1.3rem;       /* ukuran nama kartu */
    --icon-box: 4.4rem;        /* ukuran kotak ikon */
    --icon-size: 2.2rem;       /* ukuran ikon */
-   --icon-radius: 1.2rem;     /* lengkung kotak ikon */
+   --icon-radius: 1.3rem;     /* lengkung kotak ikon */
 
    display: flex;
    flex-wrap: wrap;
    justify-content: center;
    align-items: stretch;
-   gap: var(--gap);
+   gap: var(--row-gap) var(--gap);
    width: 100%;
    max-width: 1120px;
    margin: 0 auto;
@@ -874,7 +1336,7 @@ body :is(.dashboard .box-container, .cardBox) {
 }
 
 body :is(.dashboard .box-container, .cardBox) + :is(.box-container, .cardBox) {
-   margin-top: 2rem;
+   margin-top: 2.4rem;
 }
 
 /* Kalau halaman ini juga memuat CSS Admin (admin_panel.css), gaya "judul" miliknya
@@ -892,11 +1354,11 @@ body :is(section, div):not(.cardBox):has(+ .cardBox) {
 }
 
 body section:has(+ .cardBox) {
-   padding-bottom: 1rem !important;
+   padding-bottom: var(--welcome-gap) !important;
 }
 
 body div:not(.cardBox):has(+ .cardBox) {
-   padding-bottom: 0 !important;
+   padding-bottom: var(--welcome-gap) !important;
 }
 
 body :is(section, div):not(.cardBox):has(+ .cardBox)::after {
@@ -917,12 +1379,14 @@ body :is(.dashboard .box-container .box:has(i, ion-icon, svg, img), .cardBox .ca
    gap: var(--card-inner-gap);
    padding: var(--card-pad);
    text-align: left;
-   background-color: var(--white);
-   border: var(--border);
+   background-color: var(--glass);
+   -webkit-backdrop-filter: blur(.8rem) saturate(140%);
+   backdrop-filter: blur(.8rem) saturate(140%);
+   border: .1rem solid rgba(255, 255, 255, .9);
    border-radius: var(--radius);
-   box-shadow: var(--box-shadow);
+   box-shadow: var(--inner-light), 0 0 0 .1rem rgba(234, 223, 211, .75), var(--box-shadow);
    cursor: default;
-   transition: transform var(--ease), box-shadow var(--ease), background var(--ease), border-color var(--ease);
+   transition: transform .4s var(--ease-out), box-shadow var(--ease), background var(--ease), border-color var(--ease);
    animation: riseIn .5s ease backwards;
 }
 
@@ -935,7 +1399,7 @@ body :is(.dashboard .box-container .box:has(i, ion-icon, svg, img), .cardBox .ca
    width: 13rem;
    height: 13rem;
    border-radius: 50%;
-   background: rgba(255, 255, 255, .08);
+   background: rgba(255, 255, 255, .09);
    opacity: 0;
    transform: scale(.6);
    transition: opacity var(--ease), transform .4s ease;
@@ -968,7 +1432,7 @@ body :is(.dashboard .box-container .box:has(i, ion-icon, svg, img), .cardBox .ca
    font-size: var(--num-size);
    font-weight: 500;
    line-height: 1.2;
-   letter-spacing: -.01em;
+   letter-spacing: -.02em;
    text-align: left;
    font-variant-numeric: tabular-nums;
    overflow-wrap: anywhere;
@@ -1009,7 +1473,8 @@ body :is(.dashboard .box-container .box:has(i, ion-icon, svg, img), .cardBox .ca
    color: var(--main-color);
    background: linear-gradient(145deg, var(--main-soft), var(--main-tint));
    border-radius: var(--icon-radius);
-   transition: color var(--ease), background var(--ease), transform var(--ease);
+   box-shadow: inset 0 .1rem 0 rgba(255, 255, 255, .7), 0 .3rem .8rem -.2rem rgba(111, 78, 55, .22);
+   transition: color var(--ease), background var(--ease), transform .4s var(--ease-spring), box-shadow var(--ease);
 }
 
 /* hover kartu: gradasi cokelat kopi.
@@ -1017,7 +1482,7 @@ body :is(.dashboard .box-container .box:has(i, ion-icon, svg, img), .cardBox .ca
 body :is(.dashboard .box-container .box:has(i, ion-icon, svg, img), .cardBox .card):hover {
    background: linear-gradient(135deg, var(--main-color) 0%, var(--main-dark) 100%) !important;
    border-color: var(--main-color);
-   transform: translateY(-4px);
+   transform: translateY(-6px);
    box-shadow: var(--box-shadow-hover);
 }
 
@@ -1037,57 +1502,97 @@ body :is(.dashboard .box-container .box:has(i, ion-icon, svg, img), .cardBox .ca
 body :is(.dashboard .box-container .box:has(i, ion-icon, svg, img), .cardBox .card):hover > :is(i, ion-icon, svg, .iconBx) {
    color: var(--white) !important;
    background: rgba(255, 255, 255, .16) !important;
-   transform: scale(1.06) rotate(-4deg);
+   box-shadow: inset 0 0 0 .1rem rgba(255, 255, 255, .18);
+   transform: scale(1.08) rotate(-6deg);
 }
 
-/* ---------- kotak "welcome" ---------- */
+/* ---------- kotak "welcome" ----------
+   Banner espresso gelap: satu-satunya elemen yang dibuat menonjol di halaman ini.
+   Gayanya disamakan dengan banner judul di halaman customer:
+   dua siluet cangkir kopi samar + pola titik halus (lihat --welcome-bg di atas). */
 body .dashboard .box-container .box:not(:has(i, ion-icon, svg, img)) {
+   position: relative;
+   overflow: hidden;
    flex: 0 0 100%;
    max-width: 100%;
-   padding: 2.4rem;
+   padding: 3.2rem 2.4rem;
    text-align: center;
-   background-color: var(--white);
-   border: var(--border);
-   border-radius: var(--radius);
-   box-shadow: var(--box-shadow);
+   background: var(--welcome-bg);
+   border: .1rem solid rgba(255, 255, 255, .08);
+   border-radius: calc(var(--radius) + .4rem);
+   box-shadow: inset 0 .1rem 0 rgba(255, 255, 255, .14), 0 1.8rem 3.6rem -1.4rem rgba(51, 35, 26, .55);
    animation: riseIn .5s ease backwards;
 }
 
+/* dua cahaya lembut sebagai hiasan banner */
+body .dashboard .box-container .box:not(:has(i, ion-icon, svg, img))::before,
+body .dashboard .box-container .box:not(:has(i, ion-icon, svg, img))::after {
+   content: "";
+   position: absolute;
+   border-radius: 50%;
+   pointer-events: none;
+}
+
+body .dashboard .box-container .box:not(:has(i, ion-icon, svg, img))::before {
+   top: -9rem;
+   left: -7rem;
+   width: 24rem;
+   height: 24rem;
+   background: radial-gradient(circle, rgba(255, 255, 255, .13), rgba(255, 255, 255, 0) 70%);
+}
+
+body .dashboard .box-container .box:not(:has(i, ion-icon, svg, img))::after {
+   right: -6rem;
+   bottom: -11rem;
+   width: 28rem;
+   height: 28rem;
+   background: radial-gradient(circle, rgba(185, 114, 43, .35), rgba(185, 114, 43, 0) 70%);
+}
+
 body .dashboard .box-container .box:not(:has(i, ion-icon, svg, img)) h3 {
-   font-size: 2.6rem;
+   position: relative;
+   z-index: 1;
+   font-size: clamp(2.4rem, 1.6rem + 1.2vw, 3rem);
    font-weight: 500;
    line-height: 1.2;
-   letter-spacing: 0;
+   letter-spacing: -.01em;
    text-transform: capitalize;
-   color: var(--black);
+   color: var(--white);
+   text-shadow: 0 .2rem 1.2rem rgba(0, 0, 0, .22);
 }
 
 body .dashboard .box-container .box:not(:has(i, ion-icon, svg, img)) p {
-   margin: 1.2rem 0 0;
-   padding: 1rem;
-   border: none;
-   border-radius: var(--radius-sm);
-   background-color: var(--light-bg);
-   font-size: 1.5rem;
+   position: relative;
+   z-index: 1;
+   display: inline-block;
+   min-width: 16rem;
+   margin: 1.4rem 0 0;
+   padding: .9rem 2.4rem;
+   border: .1rem solid rgba(224, 177, 131, .3);
+   border-radius: 99rem;
+   background-color: rgba(255, 255, 255, .12);
+   -webkit-backdrop-filter: blur(.6rem);
+   backdrop-filter: blur(.6rem);
+   font-size: 1.4rem;
    font-weight: 500;
-   letter-spacing: .02em;
+   letter-spacing: .04em;
    text-transform: capitalize;
-   color: var(--main-color);
+   color: var(--main-soft);
 }
 
 /* kotak welcome tidak berubah warna saat di-hover */
 body .dashboard .box-container .box:not(:has(i, ion-icon, svg, img)):hover {
-   background-color: var(--white) !important;
+   background: var(--welcome-bg) !important;
    transform: none;
-   box-shadow: var(--box-shadow);
+   box-shadow: inset 0 .1rem 0 rgba(255, 255, 255, .14), 0 1.8rem 3.6rem -1.4rem rgba(51, 35, 26, .55);
 }
 
 body .dashboard .box-container .box:not(:has(i, ion-icon, svg, img)):hover h3 {
-   color: var(--black) !important;
+   color: var(--white) !important;
 }
 
 body .dashboard .box-container .box:not(:has(i, ion-icon, svg, img)):hover p {
-   color: var(--main-color) !important;
+   color: var(--main-soft) !important;
 }
 
 /* =========================================================
@@ -1095,11 +1600,13 @@ body .dashboard .box-container .box:not(:has(i, ion-icon, svg, img)):hover p {
    ========================================================= */
 .add-products form {
    margin: 0 auto;
-   background-color: var(--white);
-   border-radius: var(--radius);
-   box-shadow: var(--box-shadow);
+   background-color: var(--glass);
+   -webkit-backdrop-filter: blur(1rem) saturate(140%);
+   backdrop-filter: blur(1rem) saturate(140%);
+   border-radius: calc(var(--radius) + .4rem);
+   box-shadow: var(--inner-light), var(--box-shadow);
    border: var(--border);
-   padding: 2.5rem;
+   padding: 3rem 2.5rem;
    text-align: center;
 }
 
@@ -1107,6 +1614,7 @@ body .dashboard .box-container .box:not(:has(i, ion-icon, svg, img)):hover p {
    margin-bottom: 1.5rem;
    font-size: 2.5rem;
    font-weight: 500;
+   letter-spacing: -.01em;
    color: var(--black);
    text-transform: capitalize;
 }
@@ -1123,7 +1631,7 @@ body .dashboard .box-container .box:not(:has(i, ion-icon, svg, img)):hover p {
 .messages .box-container {
    display: grid;
    grid-template-columns: repeat(auto-fit, 33rem);
-   gap: 1.5rem;
+   gap: 2.4rem;
    justify-content: center;
    align-items: stretch;
 }
@@ -1132,18 +1640,20 @@ body .dashboard .box-container .box:not(:has(i, ion-icon, svg, img)):hover p {
 .placed-orders .box-container .box,
 .accounts .box-container .box,
 .messages .box-container .box {
-   background-color: var(--white);
+   background-color: var(--glass);
+   -webkit-backdrop-filter: blur(.8rem) saturate(140%);
+   backdrop-filter: blur(.8rem) saturate(140%);
    border-radius: var(--radius);
-   box-shadow: var(--box-shadow);
+   box-shadow: var(--inner-light), var(--box-shadow);
    border: var(--border);
    padding: 2rem;
-   transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease);
+   transition: transform .4s var(--ease-out), box-shadow var(--ease), border-color var(--ease);
 }
 
 .show-products .box-container .box:hover,
 .placed-orders .box-container .box:hover,
 .accounts .box-container .box:hover {
-   transform: translateY(-4px);
+   transform: translateY(-6px);
    box-shadow: var(--box-shadow-hover);
    border-color: var(--main-tint);
 }
@@ -1157,16 +1667,28 @@ body .dashboard .box-container .box:not(:has(i, ion-icon, svg, img)):hover p {
    height: 20rem;
    object-fit: contain;
    margin-bottom: 1rem;
-   background-color: var(--light-bg);
+   background: linear-gradient(145deg, var(--light-bg), var(--main-soft));
    border-radius: var(--radius-sm);
    padding: 1rem;
+   transition: filter .4s var(--ease-out);
+}
+
+/* foto sedikit lebih hidup saat kartu disorot */
+.show-products .box-container .box:hover img {
+   filter: saturate(1.12) contrast(1.03);
 }
 
 .show-products .box-container .box .name {
    font-size: 2rem;
    font-weight: 500;
+   letter-spacing: -.005em;
    color: var(--black);
    padding: 1rem 0;
+   transition: color var(--ease);
+}
+
+.show-products .box-container .box:hover .name {
+   color: var(--main-color);
 }
 
 .show-products .box-container .box .flex {
@@ -1184,8 +1706,10 @@ body .dashboard .box-container .box:not(:has(i, ion-icon, svg, img)):hover p {
 .show-products .box-container .box .flex .price {
    font-size: 2rem;
    font-weight: 500;
+   letter-spacing: -.01em;
    color: var(--black);
    margin: .5rem 0;
+   font-variant-numeric: tabular-nums;
 }
 
 .show-products .box-container .box .flex .price span {
@@ -1195,11 +1719,13 @@ body .dashboard .box-container .box:not(:has(i, ion-icon, svg, img)):hover p {
 .update-product form {
    margin: 0 auto;
    max-width: 50rem;
-   background-color: var(--white);
-   border-radius: var(--radius);
-   box-shadow: var(--box-shadow);
+   background-color: var(--glass);
+   -webkit-backdrop-filter: blur(1rem) saturate(140%);
+   backdrop-filter: blur(1rem) saturate(140%);
+   border-radius: calc(var(--radius) + .4rem);
+   box-shadow: var(--inner-light), var(--box-shadow);
    border: var(--border);
-   padding: 2.5rem;
+   padding: 3rem 2.5rem;
 }
 
 .update-product form img {
@@ -1236,6 +1762,7 @@ body .dashboard .box-container .box:not(:has(i, ion-icon, svg, img)):hover p {
    font-size: 1.5rem;
    color: var(--black);
    padding: .3rem 0;
+   overflow-wrap: anywhere;
 }
 
 .accounts .box-container .box {
@@ -1252,6 +1779,7 @@ body .dashboard .box-container .box:not(:has(i, ion-icon, svg, img)):hover p {
    padding: .5rem 0;
    font-size: 1.6rem;
    color: var(--black);
+   overflow-wrap: anywhere;
 }
 
 .placed-orders .box-container .box p span,
@@ -1270,6 +1798,7 @@ body .dashboard .box-container .box:not(:has(i, ion-icon, svg, img)):hover p {
    body :is(.dashboard .box-container, .cardBox) {
       --cols: 3;
       --gap: 2rem;
+      --row-gap: 2rem;
       --card-pad: 2.4rem;
       --card-min-h: 11.8rem;
       --card-inner-gap: 1.4rem;
@@ -1278,7 +1807,7 @@ body .dashboard .box-container .box:not(:has(i, ion-icon, svg, img)):hover p {
       --name-size: 1.5rem;
       --icon-box: 5.2rem;
       --icon-size: 2.6rem;
-      --icon-radius: 1.4rem;
+      --icon-radius: 1.5rem;
    }
 }
 
@@ -1294,7 +1823,7 @@ body .dashboard .box-container .box:not(:has(i, ion-icon, svg, img)):hover p {
 
 @media (max-width: 768px) {
    #menu-btn {
-      display: inline-block;
+      display: inline-flex;
    }
 
    .header .flex {
@@ -1302,36 +1831,42 @@ body .dashboard .box-container .box:not(:has(i, ion-icon, svg, img)):hover p {
       justify-content: space-between;
    }
 
+   /* menu turun: kartu melayang di bawah header; muncul dengan fade + sedikit bergeser
+      (cara ini juga menjaga bayangannya tetap terlihat) */
    .header .flex .navbar {
       position: absolute;
-      top: 99%;
+      top: calc(100% + 1rem);
       left: 0;
       right: 0;
       flex-direction: column;
       align-items: stretch;
       gap: 0;
-      padding: 1rem 2rem;
-      border-top: var(--border);
-      border-bottom: var(--border);
-      background-color: var(--white);
-      box-shadow: var(--box-shadow);
-      clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
-      transition: .2s linear;
+      padding: 1rem 1.6rem;
+      background-color: rgba(255, 255, 255, .97);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--box-shadow-hover);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-.8rem) scale(.98);
+      transform-origin: top center;
+      transition: opacity var(--ease), transform var(--ease), visibility 0s linear .28s;
    }
 
    .header .flex .navbar.active {
-      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: none;
+      transition-delay: 0s;
    }
 
    .header .flex .navbar a {
       display: block;
       margin: .5rem 0;
       padding: 1rem 1.4rem;
-   }
-
-   /* garis kecil tidak dipakai di menu turun */
-   .header .flex .navbar a::after {
-      display: none;
+      border-radius: var(--radius-sm);
    }
 
    body .table_header > div {
@@ -1354,10 +1889,6 @@ body .dashboard .box-container .box:not(:has(i, ion-icon, svg, img)):hover p {
       gap: 0;
    }
 
-   .heading {
-      font-size: 2.6rem;
-   }
-
    body :is(.dashboard .box-container, .cardBox) {
       --cols: 1;
    }
@@ -1370,9 +1901,38 @@ body .dashboard .box-container .box:not(:has(i, ion-icon, svg, img)):hover p {
    }
 }
 
+/* =========================================================
+   TRANSISI ANTAR HALAMAN
+   Pindah Home <-> Products <-> Orders jadi cross-fade halus (Chrome / Edge),
+   tanpa kedipan putih. Browser yang belum mendukung mengabaikan bagian ini.
+   ========================================================= */
+@media (prefers-reduced-motion: no-preference) {
+   @view-transition {
+      navigation: auto;
+   }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+   animation-duration: .3s;
+   animation-timing-function: cubic-bezier(.22, .8, .24, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
-   * {
+   html {
+      scroll-behavior: auto;
+   }
+
+   *,
+   *::before,
+   *::after {
       transition: none !important;
+      animation: none !important;
+   }
+
+   ::view-transition-group(*),
+   ::view-transition-old(*),
+   ::view-transition-new(*) {
       animation: none !important;
    }
 }
